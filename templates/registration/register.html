@@ -1,612 +1,807 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shakdwipiya Brahman | Registration</title>
 
-<title>Shakdwipiya Brahman Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --wine: #681c30;
+    --wine-dark: #3c1020;
+    --gold: #c99a53;
+    --gold-light: #f0d8aa;
+    --cream: #fffaf3;
+    --ink: #30272a;
+    --muted: #8a7c7d;
+    --line: #eee5e0;
+}
 
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f0eb;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 35px 20px;
+}
+
+.page {
+    max-width: 1250px;
+    min-height: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(60,16,32,.12);
+}
+
+/* LEFT PANEL */
+
+.sidebar {
+    background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,.10), transparent 25%),
+        linear-gradient(155deg, #7c263b, #4a1225 65%, #310d1c);
+    color: white;
+    padding: 45px 32px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar:before {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border: 1px solid rgba(240,216,170,.18);
+    border-radius: 50%;
+    top: 170px;
+    left: -190px;
+    box-shadow: 0 0 0 30px rgba(255,255,255,.025),
+                0 0 0 60px rgba(255,255,255,.02);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand-logo {
+    height: 48px;
+    width: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(240,216,170,.6);
+    border-radius: 14px;
+    color: var(--gold-light);
+    font-size: 28px;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.brand-name small {
+    display: block;
+    color: var(--gold-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+
+.welcome {
+    margin-top: 110px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-tag {
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.welcome .gold-line {
+    width: 55px;
+    height: 3px;
+    background: var(--gold);
+    margin: 24px 0;
+}
+
+.welcome p {
+    color: #e7d6d9;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.values {
+    margin-top: 45px;
+    position: relative;
+    z-index: 1;
+}
+
+.value {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.value-icon {
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(240,216,170,.4);
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    color: var(--gold-light);
+    font-size: 18px;
+}
+
+.value strong {
+    display: block;
+    font-size: 13px;
+    color: white;
+}
+
+.value small {
+    display: block;
+    color: #d8bec5;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 35px;
+    border-top: 1px solid rgba(255,255,255,.15);
+    color: #d7bdc4;
+    font-size: 11px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+}
+
+/* RIGHT CONTENT */
+
+.content {
+    padding: 43px 55px;
+    background: #fff;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--line);
+}
+
+.topbar-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--wine);
+    letter-spacing: 1px;
+}
+
+.secure {
+    font-size: 11px;
+    color: #77836e;
+    background: #f0f5eb;
+    padding: 8px 13px;
+    border-radius: 30px;
+}
+
+.heading {
+    margin: 34px 0 30px;
+}
+
+.heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--wine-dark);
+    font-size: 31px;
+    margin-bottom: 9px;
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FORM SECTIONS */
+
+.section {
+    margin-bottom: 27px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-number {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #f8edf0;
+    color: var(--wine);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.section-heading h3 {
+    color: var(--wine-dark);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.section-heading small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 3px;
+    font-weight: 400;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+}
+
+form p {
+    margin-bottom: 18px;
+    min-width: 0;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #55464a;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 13px;
+    border: 1px solid #e8dedb;
+    border-radius: 9px;
+    background: #fffdfb;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: .2s;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #b5a9a9;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,154,83,.12);
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 95px;
+}
+
+input[type="checkbox"], input[type="radio"] {
+    width: auto;
+    min-height: auto;
+    accent-color: var(--wine);
+}
+
+.errorlist {
+    list-style: none;
+    color: #c62828;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* BUTTON */
+
+.submit-area {
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+    margin-top: 10px;
+}
+
+.register-btn {
+    width: 100%;
+    padding: 16px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #4a1225, #842c42);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(74,18,37,.16);
+    transition: .25s;
+}
+
+.register-btn:hover {
+    background: linear-gradient(110deg, #310d1c, #681c30);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(74,18,37,.24);
+}
+
+.note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 13px;
+    line-height: 1.7;
+}
+
+.credit {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 11px;
+    color: #a09292;
+}
+
+.credit strong {
+    color: var(--wine);
+}
+
+.credit a {
+    color: #986b36;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
     body {
-        font-family: "Segoe UI", Arial, sans-serif;
-        background: linear-gradient(135deg, #fff8f0, #f5eee6);
-        color: #2d2d2d;
-        min-height: 100vh;
-        padding: 35px 15px 100px;
+        padding: 15px;
     }
 
-    /* Main Container */
-
-    .container {
-        max-width: 1050px;
-        margin: auto;
-        background: #ffffff;
-        border-radius: 18px;
-        overflow: hidden;
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
+    .page {
+        grid-template-columns: 1fr;
     }
 
-    /* Header */
-
-    .header {
-        background: linear-gradient(135deg, #7b1e1e, #b33b1f);
-        color: white;
-        padding: 35px 25px;
-        text-align: center;
+    .sidebar {
+        min-height: 380px;
+        padding: 30px;
     }
 
-    .om-symbol {
-        font-size: 42px;
-        margin-bottom: 8px;
+    .welcome {
+        margin-top: 45px;
     }
 
-    .header h1 {
+    .welcome h1 {
         font-size: 32px;
-        font-weight: 700;
-        margin-bottom: 8px;
     }
 
-    .header p {
-        font-size: 15px;
-        opacity: 0.9;
-    }
-
-    /* Form */
-
-    .form-container {
-        padding: 35px;
-    }
-
-    .intro {
-        text-align: center;
-        margin-bottom: 30px;
-    }
-
-    .intro h2 {
-        color: #7b1e1e;
-        margin-bottom: 8px;
-    }
-
-    .intro p {
-        color: #666;
-        font-size: 14px;
-    }
-
-    /* Sections */
-
-    .section {
-        margin-bottom: 30px;
-    }
-
-    .section-title {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-
-        color: #7b1e1e;
-        font-size: 20px;
-        font-weight: 600;
-
-        border-bottom: 2px solid #f0d9cc;
-        padding-bottom: 10px;
-        margin-bottom: 20px;
-    }
-
-    .section-number {
-        width: 30px;
-        height: 30px;
-        background: #7b1e1e;
-        color: white;
-        border-radius: 50%;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        font-size: 14px;
-    }
-
-    /* Django Form */
-
-    form p {
-        margin-bottom: 18px;
-    }
-
-    label {
-        display: block;
-        font-weight: 600;
-        margin-bottom: 6px;
-        color: #444;
-        font-size: 14px;
-    }
-
-    input,
-    select,
-    textarea {
-        width: 100%;
-        padding: 12px 14px;
-
-        border: 1px solid #d9d9d9;
-        border-radius: 8px;
-
-        font-size: 14px;
-        font-family: inherit;
-
-        background: #fff;
-
-        transition: 0.2s;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-        outline: none;
-        border-color: #b33b1f;
-        box-shadow: 0 0 0 3px rgba(179, 59, 31, 0.10);
-    }
-
-    textarea {
-        resize: vertical;
-    }
-
-    /* Grid */
-
-    .form-grid {
+    .values {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 0 25px;
+        gap: 10px;
+        margin-top: 28px;
     }
 
-    /* Errors */
-
-    .errorlist {
-        list-style: none;
-        color: #c62828;
-        font-size: 13px;
-        margin-top: 5px;
-    }
-
-    /* Register Button */
-
-    .submit-area {
-        margin-top: 30px;
-        text-align: center;
-    }
-
-    .register-btn {
-        width: 100%;
-        max-width: 400px;
-
-        padding: 15px 25px;
-
-        background: linear-gradient(
-            135deg,
-            #7b1e1e,
-            #b33b1f
-        );
-
-        color: white;
-        border: none;
-        border-radius: 9px;
-
-        font-size: 17px;
-        font-weight: 600;
-
-        cursor: pointer;
-
-        transition: 0.25s;
-    }
-
-    .register-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 7px 20px rgba(123, 30, 30, 0.25);
-    }
-
-    /* Footer */
-
-    .footer {
-        text-align: center;
+    .sidebar-footer {
         margin-top: 25px;
-        color: #777;
-        font-size: 13px;
     }
 
-    .footer strong {
-        color: #7b1e1e;
+    .content {
+        padding: 35px 30px;
+    }
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 8px;
     }
 
-    /* Creator Credit */
-
-    .creator-credit {
-        position: fixed;
-        right: 18px;
-        bottom: 15px;
-
-        background: rgba(255, 255, 255, 0.96);
-
-        padding: 10px 15px;
-
-        border-radius: 10px;
-
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
-
-        font-size: 12px;
-        color: #555;
-
-        z-index: 1000;
+    .page {
+        border-radius: 14px;
     }
 
-    .creator-credit strong {
-        color: #7b1e1e;
+    .sidebar {
+        padding: 25px 20px;
     }
 
-    .creator-credit a {
-        color: #b33b1f;
-        text-decoration: none;
+    .welcome {
+        margin-top: 35px;
     }
 
-    .creator-credit a:hover {
-        text-decoration: underline;
+    .welcome h1 {
+        font-size: 29px;
     }
 
-    /* Mobile */
-
-    @media (max-width: 700px) {
-
-        body {
-            padding: 15px 10px 90px;
-        }
-
-        .header {
-            padding: 28px 15px;
-        }
-
-        .header h1 {
-            font-size: 24px;
-        }
-
-        .form-container {
-            padding: 22px 18px;
-        }
-
-        .form-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .section-title {
-            font-size: 18px;
-        }
-
-        .creator-credit {
-            left: 10px;
-            right: 10px;
-            bottom: 10px;
-            text-align: center;
-        }
+    .values {
+        grid-template-columns: 1fr;
     }
 
+    .content {
+        padding: 27px 17px;
+    }
+
+    .heading h2 {
+        font-size: 26px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        gap: 10px;
+    }
+}
 </style>
-
 </head>
 
 <body>
 
-<div class="container">
+<div class="page">
 
-<!-- Header -->
+    <!-- LEFT ROYAL PANEL -->
 
-<div class="header">
+    <aside class="sidebar">
 
-    <div class="om-symbol">
-        ॐ
-    </div>
-
-    <h1>
-        Shakdwipiya Brahman
-    </h1>
-
-    <p>
-        Community Registration Portal
-    </p>
-
-</div>
-
-
-<!-- Form -->
-
-<div class="form-container">
-
-    <div class="intro">
-
-        <h2>
-            Registration Form
-        </h2>
-
-        <p>
-            Please provide your correct information to complete
-            your community registration.
-        </p>
-
-    </div>
-
-
-    <form method="POST">
-
-        {% csrf_token %}
-
-
-        <!-- Personal Information -->
-
-        <div class="section">
-
-            <div class="section-title">
-
-                <span class="section-number">
-                    1
-                </span>
-
-                Personal Information
-
+        <div class="brand">
+            <div class="brand-logo">ॐ</div>
+            <div class="brand-name">
+                Shakdwipiya Brahman
+                <small>Community Portal</small>
             </div>
-
-            <div class="form-grid">
-
-                <p>
-                    {{ form.full_name.label_tag }}
-                    {{ form.full_name }}
-                    {{ form.full_name.errors }}
-                </p>
-
-                <p>
-                    {{ form.father_name.label_tag }}
-                    {{ form.father_name }}
-                    {{ form.father_name.errors }}
-                </p>
-
-                <p>
-                    {{ form.mother_name.label_tag }}
-                    {{ form.mother_name }}
-                    {{ form.mother_name.errors }}
-                </p>
-
-                <p>
-                    {{ form.date_of_birth.label_tag }}
-                    {{ form.date_of_birth }}
-                    {{ form.date_of_birth.errors }}
-                </p>
-
-                <p>
-                    {{ form.gender.label_tag }}
-                    {{ form.gender }}
-                    {{ form.gender.errors }}
-                </p>
-
-            </div>
-
         </div>
 
+        <div class="welcome">
 
-        <!-- Contact Information -->
+            <span class="welcome-tag">Our Heritage • Our Identity</span>
 
-        <div class="section">
+            <h1>Welcome to<br>Our Community</h1>
 
-            <div class="section-title">
-
-                <span class="section-number">
-                    2
-                </span>
-
-                Contact Information
-
-            </div>
-
-            <div class="form-grid">
-
-                <p>
-                    {{ form.mobile.label_tag }}
-                    {{ form.mobile }}
-                    {{ form.mobile.errors }}
-                </p>
-
-                <p>
-                    {{ form.alternate_mobile.label_tag }}
-                    {{ form.alternate_mobile }}
-                    {{ form.alternate_mobile.errors }}
-                </p>
-
-                <p>
-                    {{ form.email.label_tag }}
-                    {{ form.email }}
-                    {{ form.email.errors }}
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- Community Information -->
-
-        <div class="section">
-
-            <div class="section-title">
-
-                <span class="section-number">
-                    3
-                </span>
-
-                Community Information
-
-            </div>
-
-            <div class="form-grid">
-
-                <p>
-                    {{ form.gotra.label_tag }}
-                    {{ form.gotra }}
-                    {{ form.gotra.errors }}
-                </p>
-
-                <p>
-                    {{ form.pur.label_tag }}
-                    {{ form.pur }}
-                    {{ form.pur.errors }}
-                </p>
-
-                <p>
-                    {{ form.native_place.label_tag }}
-                    {{ form.native_place }}
-                    {{ form.native_place.errors }}
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- Address -->
-
-        <div class="section">
-
-            <div class="section-title">
-
-                <span class="section-number">
-                    4
-                </span>
-
-                Address Information
-
-            </div>
+            <div class="gold-line"></div>
 
             <p>
-                {{ form.address.label_tag }}
-                {{ form.address }}
-                {{ form.address.errors }}
+                A platform to connect our community,
+                preserve our heritage and bring
+                generations closer together.
             </p>
 
-            <div class="form-grid">
+        </div>
 
-                <p>
-                    {{ form.city.label_tag }}
-                    {{ form.city }}
-                    {{ form.city.errors }}
-                </p>
+        <div class="values">
 
-                <p>
-                    {{ form.district.label_tag }}
-                    {{ form.district }}
-                    {{ form.district.errors }}
-                </p>
+            <div class="value">
+                <div class="value-icon">✦</div>
+                <div>
+                    <strong>One Community</strong>
+                    <small>Connected by our heritage</small>
+                </div>
+            </div>
 
-                <p>
-                    {{ form.state.label_tag }}
-                    {{ form.state }}
-                    {{ form.state.errors }}
-                </p>
+            <div class="value">
+                <div class="value-icon">◇</div>
+                <div>
+                    <strong>Our Identity</strong>
+                    <small>Preserving our traditions</small>
+                </div>
+            </div>
 
-                <p>
-                    {{ form.pincode.label_tag }}
-                    {{ form.pincode }}
-                    {{ form.pincode.errors }}
-                </p>
-
+            <div class="value">
+                <div class="value-icon">✧</div>
+                <div>
+                    <strong>Our Future</strong>
+                    <small>Growing together</small>
+                </div>
             </div>
 
         </div>
 
+        <div class="sidebar-footer">
+            Shakdwipiya Brahman Community<br>
+            Together in tradition, connected for tomorrow.
+        </div>
 
-        <!-- Professional Information -->
+    </aside>
 
-        <div class="section">
 
-            <div class="section-title">
+    <!-- RIGHT REGISTRATION FORM -->
 
-                <span class="section-number">
-                    5
-                </span>
+    <main class="content">
 
-                Professional Information
+        <div class="topbar">
+            <span class="topbar-label">MEMBER REGISTRATION</span>
+            <span class="secure">✓ Registration Form</span>
+        </div>
 
-            </div>
-
-            <div class="form-grid">
-
-                <p>
-                    {{ form.occupation.label_tag }}
-                    {{ form.occupation }}
-                    {{ form.occupation.errors }}
-                </p>
-
-                <p>
-                    {{ form.education.label_tag }}
-                    {{ form.education }}
-                    {{ form.education.errors }}
-                </p>
-
-                <p>
-                    {{ form.marital_status.label_tag }}
-                    {{ form.marital_status }}
-                    {{ form.marital_status.errors }}
-                </p>
-
-            </div>
-
+        <div class="heading">
+            <h2>Create Your Profile</h2>
+            <p>
+                Please fill in your details accurately to
+                complete your community registration.
+            </p>
         </div>
 
 
-        <!-- Submit -->
+        <form method="POST">
 
-        <div class="submit-area">
+            {% csrf_token %}
 
-            <button
-                type="submit"
-                class="register-btn">
+            <!-- PERSONAL INFORMATION -->
 
-                Register Now
+            <section class="section">
 
-            </button>
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+                    <div>
+                        <h3>Personal Information</h3>
+                        <small>Tell us about yourself</small>
+                    </div>
+                </div>
 
+                <div class="grid">
+
+                    <p>
+                        {{ form.full_name.label_tag }}
+                        {{ form.full_name }}
+                        {{ form.full_name.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.father_name.label_tag }}
+                        {{ form.father_name }}
+                        {{ form.father_name.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.mother_name.label_tag }}
+                        {{ form.mother_name }}
+                        {{ form.mother_name.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.date_of_birth.label_tag }}
+                        {{ form.date_of_birth }}
+                        {{ form.date_of_birth.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.gender.label_tag }}
+                        {{ form.gender }}
+                        {{ form.gender.errors }}
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h3>Contact Information</h3>
+                        <small>Your communication details</small>
+                    </div>
+                </div>
+
+                <div class="grid">
+
+                    <p>
+                        {{ form.mobile.label_tag }}
+                        {{ form.mobile }}
+                        {{ form.mobile.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.alternate_mobile.label_tag }}
+                        {{ form.alternate_mobile }}
+                        {{ form.alternate_mobile.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.email.label_tag }}
+                        {{ form.email }}
+                        {{ form.email.errors }}
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- COMMUNITY INFORMATION -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <span class="section-number">03</span>
+                    <div>
+                        <h3>Community Information</h3>
+                        <small>Your community background</small>
+                    </div>
+                </div>
+
+                <div class="grid">
+
+                    <p>
+                        {{ form.gotra.label_tag }}
+                        {{ form.gotra }}
+                        {{ form.gotra.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.pur.label_tag }}
+                        {{ form.pur }}
+                        {{ form.pur.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.native_place.label_tag }}
+                        {{ form.native_place }}
+                        {{ form.native_place.errors }}
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADDRESS INFORMATION -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <span class="section-number">04</span>
+                    <div>
+                        <h3>Address Information</h3>
+                        <small>Your current residential details</small>
+                    </div>
+                </div>
+
+                <p>
+                    {{ form.address.label_tag }}
+                    {{ form.address }}
+                    {{ form.address.errors }}
+                </p>
+
+                <div class="grid">
+
+                    <p>
+                        {{ form.city.label_tag }}
+                        {{ form.city }}
+                        {{ form.city.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.district.label_tag }}
+                        {{ form.district }}
+                        {{ form.district.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.state.label_tag }}
+                        {{ form.state }}
+                        {{ form.state.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.pincode.label_tag }}
+                        {{ form.pincode }}
+                        {{ form.pincode.errors }}
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFESSIONAL INFORMATION -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <span class="section-number">05</span>
+                    <div>
+                        <h3>Professional Information</h3>
+                        <small>Your education and profession</small>
+                    </div>
+                </div>
+
+                <div class="grid">
+
+                    <p>
+                        {{ form.occupation.label_tag }}
+                        {{ form.occupation }}
+                        {{ form.occupation.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.education.label_tag }}
+                        {{ form.education }}
+                        {{ form.education.errors }}
+                    </p>
+
+                    <p>
+                        {{ form.marital_status.label_tag }}
+                        {{ form.marital_status }}
+                        {{ form.marital_status.errors }}
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SUBMIT -->
+
+            <div class="submit-area">
+
+                <button type="submit" class="register-btn">
+                    SUBMIT REGISTRATION &nbsp; →
+                </button>
+
+                <p class="note">
+                    Please verify all information before submitting your registration.
+                </p>
+
+            </div>
+
+        </form>
+
+        <div class="credit">
+            Developed with care by <strong>Abhinav Pandey</strong><br>
+            <a href="mailto:pandeyabhinav638@gmail.com">
+                pandeyabhinav638@gmail.com
+            </a>
         </div>
 
-    </form>
-
-
-    <div class="footer">
-
-        <p>
-            Your information will be used for community
-            registration purposes.
-        </p>
-
-    </div>
-
-</div>
-
-</div>
-
-<!-- Creator Credit -->
-
-<div class="creator-credit">
-
-Developed by
-<strong>Abhinav Pandey</strong>
-<br>
-
-<a href="mailto:pandeyabhinav638@gmail.com">
-    pandeyabhinav638@gmail.com
-</a>
+    </main>
 
 </div>
 
 </body>
-
 </html>
